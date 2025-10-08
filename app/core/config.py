@@ -1,6 +1,3 @@
-# Copyright 2024
-# Directory: yt-rag/app/core/config.py
-
 """
 Configuration management for the RAG application.
 Handles environment variables and application settings.
@@ -26,7 +23,7 @@ class Settings(BaseSettings):
     # OpenAI Configuration
     openai_api_key: str = Field(..., env="OPENAI_API_KEY")
     openai_embed_model: str = Field(default="text-embedding-3-small", env="OPENAI_EMBED_MODEL")
-    openai_chat_model: str = Field(default="gpt-4o", env="OPENAI_CHAT_MODEL")
+    openai_chat_model: str = Field(default="gpt-5-mini", env="OPENAI_CHAT_MODEL")
     
     # Anthropic Configuration
     anthropic_api_key: str = Field(default="", env="ANTHROPIC_API_KEY")
@@ -40,7 +37,7 @@ class Settings(BaseSettings):
     default_top_k: int = Field(default=6)
     chunk_size: int = Field(default=400)  # Approximate tokens
     chunk_overlap: int = Field(default=60)  # 15% overlap
-    temperature: float = Field(default=0.1)
+    temperature: float = Field(default=1)
     embedding_dimensions: int = Field(default=1536)  # text-embedding-3-small dimensions
     
     class Config:

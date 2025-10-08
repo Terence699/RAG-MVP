@@ -1,6 +1,3 @@
-# Copyright 2024
-# Directory: yt-rag/app/main.py
-
 """
 FastAPI application for RAG (Retrieval-Augmented Generation) backend.
 Provides endpoints for document seeding and question answering with citations.

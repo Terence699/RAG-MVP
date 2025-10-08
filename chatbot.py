@@ -127,7 +127,7 @@ class RAGChatbot:
         
         subtitle = Text()
         subtitle.append("Powered by ", style="dim")
-        subtitle.append("OpenAI GPT-4o", style="bold green")
+        subtitle.append("OpenAI gpt-5-mini", style="bold green")
         subtitle.append(" + ", style="dim")
         subtitle.append("Vector Search", style="bold cyan")
         

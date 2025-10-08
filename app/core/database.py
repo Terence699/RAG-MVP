@@ -1,6 +1,3 @@
-# Copyright 2024
-# Directory: yt-rag/app/core/database.py
-
 """
 Database connection and schema management using Supabase SDK.
 Handles Supabase Postgres with pgvector extension for RAG operations.

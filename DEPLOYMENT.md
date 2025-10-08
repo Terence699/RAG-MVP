@@ -17,7 +17,7 @@ SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
 # Required OpenAI Configuration
 OPENAI_API_KEY=your_openai_api_key_here
 OPENAI_EMBED_MODEL=text-embedding-3-small
-OPENAI_CHAT_MODEL=gpt-4o
+OPENAI_CHAT_MODEL=gpt-5-mini
 
 # Application Configuration
 AI_PROVIDER=openai
@@ -33,7 +33,7 @@ gcloud run deploy yt-rag \
   --platform managed \
   --region us-east1 \
   --allow-unauthenticated \
-  --set-env-vars="SUPABASE_URL=your_url,SUPABASE_ANON_KEY=your_key,SUPABASE_SERVICE_ROLE_KEY=your_service_key,OPENAI_API_KEY=your_openai_key,OPENAI_EMBED_MODEL=text-embedding-3-small,OPENAI_CHAT_MODEL=gpt-4o,AI_PROVIDER=openai,ENVIRONMENT=production,LOG_LEVEL=INFO" \
+  --set-env-vars="SUPABASE_URL=your_url,SUPABASE_ANON_KEY=your_key,SUPABASE_SERVICE_ROLE_KEY=your_service_key,OPENAI_API_KEY=your_openai_key,OPENAI_EMBED_MODEL=text-embedding-3-small,OPENAI_CHAT_MODEL=gpt-5-mini,AI_PROVIDER=openai,ENVIRONMENT=production,LOG_LEVEL=INFO" \
   --timeout=300 \
   --memory=1Gi \
   --cpu=1 \

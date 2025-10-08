@@ -1,16 +1,7 @@
 # RAG AI Agent Backend
 
-A minimal, production-ready FastAPI backend demonstrating **Retrieval-Augmented Generation (RAG)** with vector similarity search. Built for educational purposes and easy frontend integration.
+A minimal, production-ready FastAPI backend demonstrating **Retrieval-Augmented Generation (RAG)** with vector similarity search. Built for learning purposes and easy frontend integration.
 
-📹 Full YouTube Guide: [Youtube link](https://www.youtube.com/watch?v=ZREt9MAozho&list=PLE9hy4A7ZTmpGq7GHf5tgGFWh2277AeDR&index=24)
-
-🚀 X Post: [X link](https://x.com/ShenSeanChen/status/1964074873296388546)
-
-💡 Try the RAG AI Agent: [App link](https://yt-rag-431569812034.us-east1.run.app/chat)
-
-☕️ Buy me a coffee: [Cafe Latte](https://buy.stripe.com/5kA176bA895ggog4gh)
-
-🤖️ Discord: [Invite link](https://discord.com/invite/TKKPzZheua)
 
 ## 🎯 Features
 
@@ -25,7 +16,7 @@ A minimal, production-ready FastAPI backend demonstrating **Retrieval-Augmented 
 ## 🏗️ Architecture
 
 ```
-yt-rag/
+rag-mvp/
 ├── app/
 │   ├── core/           # Infrastructure (config, database)
 │   ├── models/         # Pydantic data models
@@ -50,13 +41,9 @@ yt-rag/
 ### Step 1: Clone and Install Dependencies
 
 ```bash
-# Clone the repository
-git clone https://github.com/ShenSeanChen/yt-rag.git
-cd yt-rag
-
 # Create virtual environment
-python3.11 -m venv venv_yt_rag
-source venv_yt_rag/bin/activate  # On Windows: venv_yt_rag\Scripts\activate
+python3.11 -m venv venv_rag_mvp
+source venv_rag_mvp/bin/activate  # On Windows: venv_yt_rag\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -99,7 +86,7 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
 # OpenAI Configuration (using latest models)
 OPENAI_API_KEY=sk-your_openai_key_here
 OPENAI_EMBED_MODEL=text-embedding-3-large
-OPENAI_CHAT_MODEL=gpt-4o
+OPENAI_CHAT_MODEL=gpt-5-mini
 
 # AI Provider
 AI_PROVIDER=openai
@@ -117,11 +104,11 @@ ANTHROPIC_CHAT_MODEL=claude-3-5-sonnet-20241022
 4. **Paste and click "Run"**
 
 ✅ This creates everything needed:
-- pgvector extension
+- pgvector extension, a PostgreSQL extension that adds vector data types and operations. Without this, you can't store or search embeddings
 - `rag_chunks` table with VECTOR(3072) for latest embeddings
 - Performance indexes
-- Vector search functions
-- RLS policies for future auth
+- Vector search functions, match_chunks():The core RAG function-finds similar text chunks
+- RLS policies(controls who can read/write data) for future auth
 
 ### Step 5: Test Setup (Optional)
 
@@ -205,7 +192,7 @@ curl -X POST http://localhost:8000/answer \
 AI_PROVIDER=openai
 OPENAI_API_KEY=your_key
 OPENAI_EMBED_MODEL=text-embedding-3-small  # 1536 dimensions
-OPENAI_CHAT_MODEL=gpt-4o-mini
+OPENAI_CHAT_MODEL=gpt-5-mini
 ```
 
 **Anthropic Claude**
@@ -224,16 +211,16 @@ Adjust in `app/core/config.py`:
 - `chunk_size`: Token limit per chunk (default: 400)
 - `chunk_overlap`: Overlap between chunks (default: 60 tokens)
 - `default_top_k`: Number of chunks to retrieve (default: 6)
-- `temperature`: LLM creativity (default: 0.1)
+- `temperature`: LLM creativity (default: 1)
 
 ## 🐳 Docker Deployment
 
 ```bash
 # Build image
-docker build -t yt-rag .
+docker build -t rag-mvp .
 
 # Run container
-docker run -p 8080:8080 --env-file .env yt-rag
+docker run -p 8080:8080 --env-file .env rag-mvp
 ```
 
 ## 🔮 NextJS Frontend Integration
@@ -318,19 +305,3 @@ flake8 app/
 3. Commit changes (`git commit -m 'Add amazing feature'`)
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙋‍♂️ Support
-
-- 📚 **Documentation**: Check the `/docs` endpoint when running
-- 🐛 **Issues**: [GitHub Issues](https://github.com/ShenSeanChen/yt-rag/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/ShenSeanChen/yt-rag/discussions)
-
----
-
-**Built with ❤️ for the developer community**
-
-*This project demonstrates modern RAG architecture patterns and is perfect for learning, prototyping, or building production applications.*
